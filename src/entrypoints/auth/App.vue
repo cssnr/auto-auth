@@ -93,6 +93,14 @@ function saveCredsChange(event?: Event) {
   sessionStorage.setItem(hostRef.value, saveCreds.value ? '1' : '0')
 }
 
+async function populateFields(credsStr: string) {
+  const [username, password] = parseCreds(credsStr)
+  userRef.value = username
+  await nextTick()
+  usernameEl.value?.select()
+  passRef.value = password
+}
+
 onMounted(async () => {
   // NOTE: Copied from VanillaJS...
   const searchParams = new URLSearchParams(window.location.search)
@@ -117,25 +125,23 @@ onMounted(async () => {
   debug('session:', session)
 
   if (creds) {
-    debug('if creds:', creds)
     hasSavedCreds.value = true
     if (creds !== 'ignored') {
-      const [username, password] = parseCreds(creds)
-      userRef.value = username
-      debug('usernameEl.value:', usernameEl.value)
-      await nextTick()
-      usernameEl.value?.select()
-      passRef.value = password
+      debug('if creds:', creds)
+      await populateFields(creds)
     }
-  } else if (hostRef.value in session) {
+  } else if (Object.hasOwn(session, hostRef.value)) {
     debug('else hostRef.value in session:', hostRef.value)
-    const [username, password] = parseCreds(session[hostRef.value])
-    userRef.value = username
-    debug('usernameEl.value:', usernameEl.value)
-    await nextTick()
-    usernameEl.value?.select()
-    passRef.value = password
+    await populateFields(session[hostRef.value] ?? '')
   }
+  // NOTE: Session only ever holds exact host keys, so wildcard match is inert
+  // } else {
+  //   const bestMatch = findBestWildcardMatch(hostRef.value, session)
+  //   if (bestMatch) {
+  //     debug('session wildcard match:', bestMatch)
+  //     await populateFields(bestMatch)
+  //   }
+  // }
 
   const link = document.querySelector<HTMLLinkElement>('link[rel*="icon"]')
   // debug('link:', link)
@@ -258,8 +264,7 @@ onMounted(async () => {
               i18n.t('auth.deleteSaved')
             }}</a>
             {{ i18n.t('ui.text.or') }}
-            <a class="alert-link" role="button" @click="saveCreds = true">{{ i18n.t('auth.saveLogin') }}</a
-            >.
+            <a class="alert-link" role="button" @click="saveCreds = true">{{ i18n.t('auth.saveLogin') }}</a>.
           </div>
 
           <div v-if="options.tempDisabled" class="alert alert-danger p-2">
@@ -270,8 +275,7 @@ onMounted(async () => {
             {{ i18n.t('ui.text.or') }}
             <a class="alert-link" role="button" @click.prevent="saveKeyValue('tempDisabled', false)">{{
               i18n.t('auth.enableExtension')
-            }}</a
-            >.
+            }}</a>.
           </div>
 
           <div class="row m-0">
@@ -342,8 +346,7 @@ onMounted(async () => {
           </p>
           <p class="mb-0">
             {{ i18n.t('auth.ignore.ignoreRemoved') }}
-            <a href="/options.html" @click.prevent="openOptions()">{{ i18n.t('auth.ignore.optionsPage') }}</a
-            >.
+            <a href="/options.html" @click.prevent="openOptions()">{{ i18n.t('auth.ignore.optionsPage') }}</a>.
           </p>
         </div>
         <div class="modal-footer">

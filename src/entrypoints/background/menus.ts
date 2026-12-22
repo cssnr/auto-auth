@@ -1,7 +1,12 @@
 import { i18n } from '#imports'
 import { debug } from '@/utils/logger.ts'
 
-const config: chrome.contextMenus.CreateProperties[] = [
+type MenuConfig = {
+  contexts: chrome.contextMenus.CreateProperties['contexts']
+  id: string
+}
+
+const config: MenuConfig[] = [
   { contexts: ['action', 'page'], id: 'openPopup' },
   { contexts: ['action', 'page'], id: 'openSidePanel' },
   { contexts: ['action', 'page'], id: 'openExtPanel' },
@@ -9,12 +14,21 @@ const config: chrome.contextMenus.CreateProperties[] = [
   { contexts: ['action', 'page'], id: 'openOptions' },
 ]
 
-const contexts: chrome.contextMenus.CreateProperties[] = config.map((entry) => ({
-  ...entry,
-  ...(entry.id === 'separator'
-    ? { type: 'separator', id: crypto.randomUUID() }
-    : { title: i18n.t(`ctx.${entry.id}` as any) }),
-}))
+const contexts: chrome.contextMenus.CreateProperties[] = config.map((entry) => {
+  if (entry.id === 'separator') {
+    return {
+      contexts: entry.contexts,
+      type: 'separator',
+      id: crypto.randomUUID(),
+    }
+  }
+
+  return {
+    contexts: entry.contexts,
+    id: entry.id,
+    title: i18n.t(`ctx.${entry.id}` as any),
+  }
+})
 
 export async function updateContextMenus(enabled?: boolean) {
   debug('updateContextMenus - enabled:', enabled)
