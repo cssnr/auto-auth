@@ -47,8 +47,7 @@ onUnmounted(() => chrome.permissions.onAdded.removeListener(onAdded))
               href="https://developer.chrome.com/docs/extensions/reference/api/webRequest#event-onAuthRequired"
               target="_blank"
               rel="noopener"
-              >{{ i18n.t('perms.chrome') }}</a
-            >.
+              >{{ i18n.t('perms.chrome') }}</a>.
           </p>
 
           <a class="btn btn-lg btn-outline-info w-100 mb-3" href="/options.html" @click.prevent="openOptions()">

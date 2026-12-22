@@ -264,8 +264,7 @@ onMounted(async () => {
               i18n.t('auth.deleteSaved')
             }}</a>
             {{ i18n.t('ui.text.or') }}
-            <a class="alert-link" role="button" @click="saveCreds = true">{{ i18n.t('auth.saveLogin') }}</a
-            >.
+            <a class="alert-link" role="button" @click="saveCreds = true">{{ i18n.t('auth.saveLogin') }}</a>.
           </div>
 
           <div v-if="options.tempDisabled" class="alert alert-danger p-2">
@@ -276,8 +275,7 @@ onMounted(async () => {
             {{ i18n.t('ui.text.or') }}
             <a class="alert-link" role="button" @click.prevent="saveKeyValue('tempDisabled', false)">{{
               i18n.t('auth.enableExtension')
-            }}</a
-            >.
+            }}</a>.
           </div>
 
           <div class="row m-0">
@@ -348,8 +346,7 @@ onMounted(async () => {
           </p>
           <p class="mb-0">
             {{ i18n.t('auth.ignore.ignoreRemoved') }}
-            <a href="/options.html" @click.prevent="openOptions()">{{ i18n.t('auth.ignore.optionsPage') }}</a
-            >.
+            <a href="/options.html" @click.prevent="openOptions()">{{ i18n.t('auth.ignore.optionsPage') }}</a>.
           </p>
         </div>
         <div class="modal-footer">

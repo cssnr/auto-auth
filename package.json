@@ -32,8 +32,8 @@
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
-    "bootstrap": "^5.3.8",
-    "vue": "^3.5.43"
+    "bootstrap": "^5.3.9",
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@catppuccin/vitepress": "^0.1.4",
@@ -42,25 +42,29 @@
     "@eslint/config-helpers": "^0.7.0",
     "@eslint/js": "^10.0.1",
     "@types/bootstrap": "^5.2.11",
-    "@types/chrome": "^0.3.0",
-    "@types/firefox-webext-browser": "^143.0.0",
-    "@wxt-dev/auto-icons": "^1.1.2",
-    "@wxt-dev/i18n": "^0.2.7",
+    "@types/chrome": "^0.3.10",
+    "@types/firefox-webext-browser": "^143.0.1",
+    "@wxt-dev/auto-icons": "^2.0.0",
+    "@wxt-dev/i18n": "^0.2.9",
     "@wxt-dev/module-vue": "^1.0.3",
     "animate.css": "^4.1.1",
-    "eslint": "^10.10.0",
-    "eslint-plugin-vue": "^10.11.0",
-    "globals": "^17.12.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
     "nodemon": "^3.1.14",
-    "prettier": "^3.9.8",
-    "sass": "^1.104.1",
-    "tsx": "^4.23.13",
+    "prettier": "^3.10.3",
+    "sass": "^1.109.0",
+    "tsx": "^4.23.16",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.70.0",
+    "typescript-eslint": "^8.77.0",
     "vitepress": "next",
     "vitepress-chat": "^0.0.5",
-    "vue-tsc": "^3.3.11",
-    "web-ext": "^10.6.0",
-    "wxt": "^0.21.4"
+    "vue-tsc": "^3.4.4",
+    "web-ext": "^10.10.0",
+    "wxt": "^0.21.5"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true
   }
 }
